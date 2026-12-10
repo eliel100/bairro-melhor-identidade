@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" id="ah-mascote-cabeca-firme">
+  <title>Baia: cabeça, trava recusou (firme)</title>
+  <!-- Grade 64 = 4 x a grade 16 do Gabarito. Cada cor é um token: o nome está em data-token, e
+       geradores/mascote.mjs troca o currentColor ao lado pelo valor do token em cada tema. -->
+  <path id="ah-mascote-cabeca-firme-moldura" class="ah-mascote-moldura" fill="currentColor" data-token="simbolo.trava" fill-rule="evenodd"
+        d="M4 4h56v56H4z M8 8v48h48V8z"/>
+  <g id="ah-mascote-cabeca-firme-rosto" class="ah-mascote-rosto" transform="translate(3.2 3.4) scale(0.9)">
+    <!-- orelhas em pé, como na neutra -->
+    <path fill="currentColor" data-token="mascote.pelo" stroke="currentColor" stroke-width="6" stroke-linejoin="round" d="M14 28L17 13.5L29 19.5Z"/>
+    <path fill="currentColor" data-token="mascote.pelo" stroke="currentColor" stroke-width="6" stroke-linejoin="round" d="M50 28L47 13.5L35 19.5Z"/>
+    <path fill="currentColor" data-token="mascote.sombra" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M17.6 21L18.8 16.6L23.6 19Z"/>
+    <path fill="currentColor" data-token="mascote.sombra" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M46.4 21L45.2 16.6L40.4 19Z"/>
+    <!-- crânio -->
+    <path fill="currentColor" data-token="mascote.pelo" d="M32 16C45 16 53 21 53.5 32C54 44 44 52.5 32 52.5S10 44 10.5 32C11 21 19 16 32 16Z"/>
+    <!-- focinho claro: almofadas, queixo e o losango que sobe por trás do nariz -->
+    <g class="ah-mascote-focinho">
+      <circle cx="27.5" cy="40.5" r="6" fill="currentColor" data-token="mascote.focinho"/>
+      <circle cx="36.5" cy="40.5" r="6" fill="currentColor" data-token="mascote.focinho"/>
+      <path fill="currentColor" data-token="mascote.focinho" d="M26 44h12l-2.5 6.5h-7z"/>
+      <circle cx="32" cy="48.2" r="3.8" fill="currentColor" data-token="mascote.focinho"/>
+      <path fill="currentColor" data-token="mascote.focinho" d="M32 29.2l6.3 6.3-6.3 6.3-6.3-6.3z"/>
+    </g>
+    <!-- manchas na base dos bigodes -->
+    <circle cx="23" cy="39.5" r="1.5" fill="currentColor" data-token="mascote.sombra"/>
+    <circle cx="41" cy="39.5" r="1.5" fill="currentColor" data-token="mascote.sombra"/>
+    <!-- nariz: o losango do Gabarito, escuro na recusa -->
+    <path id="ah-mascote-cabeca-firme-nariz" class="ah-mascote-nariz" fill="currentColor" data-token="mascote.tinta" d="M32 31l4.5 4.5-4.5 4.5-4.5-4.5z"/>
+    <!-- boca reta -->
+    <path id="ah-mascote-cabeca-firme-boca" class="ah-mascote-boca" fill="none" stroke="currentColor" data-token="mascote.tinta" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+          d="M32 40v3M28.5 43.5h7"/>
+    <!-- olhos abertos: o mesmo círculo da neutra, só com o alto reto (corte a 2,6 do centro) -->
+    <g id="ah-mascote-cabeca-firme-olhos" class="ah-mascote-olhos">
+      <path fill="currentColor" data-token="mascote.tinta" d="M20.87 25.9h5.26A3.7 3.7 0 1 1 20.87 25.9Z"/>
+      <path fill="currentColor" data-token="mascote.tinta" d="M37.87 25.9h5.26A3.7 3.7 0 1 1 37.87 25.9Z"/>
+      <circle cx="24.8" cy="27.4" r="1.2" fill="currentColor" data-token="mascote.focinho"/>
+      <circle cx="41.8" cy="27.4" r="1.2" fill="currentColor" data-token="mascote.focinho"/>
+    </g>
+  </g>
+</svg>

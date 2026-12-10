@@ -1,0 +1,620 @@
+{
+  "cor": {
+    "$type": "color",
+    "$description": "Cores primitivas. Use pelos semânticos; os primitivos não têm papel na interface. Os tons fora da âncora de cada família declaram a mistura em $extensions (\"io.github.elderbernardiifsul\".mistura: a âncora, branco ou preto e a proporção), e o teste recalcula cada um.",
+    "verde": {
+      "50": {
+        "$value": "#eef7f0",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "branco",
+              "proporcao": 0.92
+            }
+          }
+        }
+      },
+      "100": {
+        "$value": "#deefe1",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "branco",
+              "proporcao": 0.84
+            }
+          }
+        }
+      },
+      "200": {
+        "$value": "#b8debe",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "branco",
+              "proporcao": 0.66
+            }
+          }
+        }
+      },
+      "300": {
+        "$value": "#8fcb98",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "branco",
+              "proporcao": 0.46
+            }
+          }
+        }
+      },
+      "400": {
+        "$value": "#5db36b",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "branco",
+              "proporcao": 0.22
+            }
+          }
+        }
+      },
+      "500": {
+        "$value": "#2f9e41",
+        "$description": "Verde oficial do IF (HEX #2f9e41, Pantone 362 C). Fonte: Manual de aplicação da marca IFSul, v. 01 (dez. 2023), p. 24; o mesmo valor do Manual de Aplicação da Marca IF (MEC, 2015). Sozinho, com texto branco, tem contraste 3,45:1: não serve para texto pequeno."
+      },
+      "600": {
+        "$value": "#278235",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "preto",
+              "proporcao": 0.18
+            }
+          }
+        }
+      },
+      "700": {
+        "$value": "#1f682b",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "preto",
+              "proporcao": 0.34
+            }
+          }
+        }
+      },
+      "800": {
+        "$value": "#174c1f",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "preto",
+              "proporcao": 0.52
+            }
+          }
+        }
+      },
+      "900": {
+        "$value": "#0e2f14",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "preto",
+              "proporcao": 0.7
+            }
+          }
+        }
+      }
+    },
+    "vermelho": {
+      "50": {
+        "$value": "#fbeded",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "branco",
+              "proporcao": 0.92
+            }
+          }
+        }
+      },
+      "100": {
+        "$value": "#f7dadb",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "branco",
+              "proporcao": 0.84
+            }
+          }
+        }
+      },
+      "200": {
+        "$value": "#eeb1b3",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "branco",
+              "proporcao": 0.66
+            }
+          }
+        }
+      },
+      "300": {
+        "$value": "#e48386",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "branco",
+              "proporcao": 0.46
+            }
+          }
+        }
+      },
+      "400": {
+        "$value": "#d84c50",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "branco",
+              "proporcao": 0.22
+            }
+          }
+        }
+      },
+      "500": {
+        "$value": "#cd191e",
+        "$description": "Vermelho oficial do IF (HEX #cd191e, Pantone 187 C). Fonte: Manual de aplicação da marca IFSul, v. 01 (dez. 2023), p. 24; o mesmo valor do Manual de Aplicação da Marca IF (MEC, 2015)."
+      },
+      "600": {
+        "$value": "#a81519",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "preto",
+              "proporcao": 0.18
+            }
+          }
+        }
+      },
+      "700": {
+        "$value": "#871114",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "preto",
+              "proporcao": 0.34
+            }
+          }
+        }
+      },
+      "800": {
+        "$value": "#620c0e",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "preto",
+              "proporcao": 0.52
+            }
+          }
+        }
+      },
+      "900": {
+        "$value": "#3e0809",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "preto",
+              "proporcao": 0.7
+            }
+          }
+        }
+      }
+    },
+    "amarelo": {
+      "50": {
+        "$value": "#fcf7eb",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "branco",
+              "proporcao": 0.92
+            }
+          }
+        }
+      },
+      "100": {
+        "$value": "#f9efd6",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "branco",
+              "proporcao": 0.84
+            }
+          }
+        }
+      },
+      "200": {
+        "$value": "#f2dda8",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "branco",
+              "proporcao": 0.66
+            }
+          }
+        }
+      },
+      "300": {
+        "$value": "#eac875",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "branco",
+              "proporcao": 0.46
+            }
+          }
+        }
+      },
+      "400": {
+        "$value": "#e1b038",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "branco",
+              "proporcao": 0.22
+            }
+          }
+        }
+      },
+      "500": {
+        "$value": "#d99a00",
+        "$description": "Escolha do modelo: o manual não define cor de aviso."
+      },
+      "600": {
+        "$value": "#b27e00",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "preto",
+              "proporcao": 0.18
+            }
+          }
+        }
+      },
+      "700": {
+        "$value": "#8f6600",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "preto",
+              "proporcao": 0.34
+            }
+          }
+        }
+      },
+      "800": {
+        "$value": "#684a00",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "preto",
+              "proporcao": 0.52
+            }
+          }
+        }
+      },
+      "900": {
+        "$value": "#412e00",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "preto",
+              "proporcao": 0.7
+            }
+          }
+        }
+      }
+    },
+    "azul": {
+      "50": {
+        "$value": "#edf3f9",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "branco",
+              "proporcao": 0.92
+            }
+          }
+        }
+      },
+      "100": {
+        "$value": "#dbe8f3",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "branco",
+              "proporcao": 0.84
+            }
+          }
+        }
+      },
+      "200": {
+        "$value": "#b3cee5",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "branco",
+              "proporcao": 0.66
+            }
+          }
+        }
+      },
+      "300": {
+        "$value": "#86b1d5",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "branco",
+              "proporcao": 0.46
+            }
+          }
+        }
+      },
+      "400": {
+        "$value": "#508fc3",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "branco",
+              "proporcao": 0.22
+            }
+          }
+        }
+      },
+      "500": {
+        "$value": "#1f6fb2",
+        "$description": "Escolha do modelo: o manual não define cor de informação nem de foco."
+      },
+      "600": {
+        "$value": "#195b92",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "preto",
+              "proporcao": 0.18
+            }
+          }
+        }
+      },
+      "700": {
+        "$value": "#144975",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "preto",
+              "proporcao": 0.34
+            }
+          }
+        }
+      },
+      "800": {
+        "$value": "#0f3555",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "preto",
+              "proporcao": 0.52
+            }
+          }
+        }
+      },
+      "900": {
+        "$value": "#092135",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "preto",
+              "proporcao": 0.7
+            }
+          }
+        }
+      }
+    },
+    "baio": {
+      "50": {
+        "$value": "#f8f5f0",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "branco",
+              "proporcao": 0.92
+            }
+          }
+        }
+      },
+      "100": {
+        "$value": "#f2ebe1",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "branco",
+              "proporcao": 0.84
+            }
+          }
+        }
+      },
+      "200": {
+        "$value": "#e3d4c0",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "branco",
+              "proporcao": 0.66
+            }
+          }
+        }
+      },
+      "300": {
+        "$value": "#d3bb9b",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "branco",
+              "proporcao": 0.46
+            }
+          }
+        }
+      },
+      "400": {
+        "$value": "#bf9d6f",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "branco",
+              "proporcao": 0.22
+            }
+          }
+        }
+      },
+      "500": {
+        "$value": "#ad8146",
+        "$description": "Escolha do modelo: o pelo da mascote Baia, o baio dos gaúchos (decisão 35). O manual não define marrom; esta família só pinta a mascote, pelos tokens mascote.*."
+      },
+      "600": {
+        "$value": "#8e6a39",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "preto",
+              "proporcao": 0.18
+            }
+          }
+        }
+      },
+      "700": {
+        "$value": "#72552e",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "preto",
+              "proporcao": 0.34
+            }
+          }
+        }
+      },
+      "800": {
+        "$value": "#533e22",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "preto",
+              "proporcao": 0.52
+            }
+          }
+        }
+      },
+      "900": {
+        "$value": "#342715",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "preto",
+              "proporcao": 0.7
+            }
+          }
+        }
+      }
+    },
+    "cinza": {
+      "50": {
+        "$value": "#f7f8f7"
+      },
+      "100": {
+        "$value": "#eef0ef"
+      },
+      "200": {
+        "$value": "#dde1df"
+      },
+      "300": {
+        "$value": "#c3c9c6"
+      },
+      "400": {
+        "$value": "#9aa29e"
+      },
+      "500": {
+        "$value": "#6f7773"
+      },
+      "600": {
+        "$value": "#555c58"
+      },
+      "700": {
+        "$value": "#3f4542"
+      },
+      "800": {
+        "$value": "#2a2f2c"
+      },
+      "900": {
+        "$value": "#1a1d1b"
+      },
+      "950": {
+        "$value": "#111312"
+      },
+      "$description": "Escolha do modelo: cinzas levemente esverdeados, para conversar com o verde oficial."
+    },
+    "preto": {
+      "$value": "#000000",
+      "$description": "Preto oficial do IF (HEX #000000, Pantone Process Black C). Fonte: Manual de aplicação da marca IFSul, v. 01 (dez. 2023), p. 24; o mesmo valor do Manual de Aplicação da Marca IF (MEC, 2015)."
+    },
+    "branco": {
+      "$value": "#ffffff",
+      "$description": "Branco. O manual usa o branco nas versões negativas da marca."
+    }
+  }
+}

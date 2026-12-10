@@ -1,0 +1,75 @@
+{
+  "layout": {
+    "$type": "dimension",
+    "$description": "Escolha do modelo: medidas de tela de computador e de toque, para a norma de telas (docs/normas/). Os cortes de largura não servem dentro de media query (o CSS não lê variável ali): use os valores do identidade.json ou do módulo.",
+    "alvo-toque": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Altura e largura mínimas de um alvo de toque ou clique (botão, item de menu)."
+    },
+    "linha-densa": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Altura de linha de tabela e de lista densa, só com ponteiro fino (pointer: fine)."
+    },
+    "menu": {
+      "largura": {
+        "$value": {
+          "value": 232,
+          "unit": "px"
+        },
+        "$description": "Menu lateral aberto."
+      },
+      "largura-compacta": {
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$description": "Menu lateral só com ícones."
+      }
+    },
+    "painel": {
+      "largura": {
+        "$value": {
+          "value": 468,
+          "unit": "px"
+        },
+        "$description": "Painel de detalhe ao lado da lista."
+      }
+    },
+    "barra": {
+      "altura": {
+        "$value": {
+          "value": 52,
+          "unit": "px"
+        },
+        "$description": "Barra do topo."
+      }
+    },
+    "corte": {
+      "$description": "Larguras de tela em que o esqueleto muda (menu compacto, painel por cima).",
+      "estreito": {
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        }
+      },
+      "medio": {
+        "$value": {
+          "value": 1024,
+          "unit": "px"
+        }
+      },
+      "largo": {
+        "$value": {
+          "value": 1280,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

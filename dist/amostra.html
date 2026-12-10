@@ -1,0 +1,646 @@
+<!doctype html>
+<!-- Gerado por geradores/gerar.mjs a partir de tokens/. Não edite à mão: troque os tokens e rode npm run gerar. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Identidade Baia Harness</title>
+  <link rel="stylesheet" href="identidade.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--fundo-base); color: var(--texto-principal); font-family: var(--fonte-familia-base); font-size: var(--fonte-tamanho-300); line-height: var(--fonte-altura-linha-normal); }
+    main { max-width: 72rem; margin: 0 auto; padding: var(--espaco-8) var(--espaco-4) var(--espaco-12); }
+    header.topo { display: flex; flex-wrap: wrap; gap: var(--espaco-4); align-items: end; justify-content: space-between; border-bottom: 4px solid var(--acao-primaria-fundo); padding-bottom: var(--espaco-6); }
+    h1 { font-size: var(--fonte-tamanho-700); line-height: var(--fonte-altura-linha-justa); margin: 0; font-weight: var(--fonte-peso-bold); }
+    h2 { font-size: var(--fonte-tamanho-500); margin: var(--espaco-12) 0 var(--espaco-4); font-weight: var(--fonte-peso-bold); }
+    h3 { font-size: var(--fonte-tamanho-300); margin: 0 0 var(--espaco-2); font-weight: var(--fonte-peso-semibold); }
+    .grupo-cor h3 { text-transform: capitalize; }
+    p.sub { color: var(--texto-secundario); margin: var(--espaco-2) 0 0; max-width: 48rem; }
+    code { font-family: var(--fonte-familia-mono); font-size: var(--fonte-tamanho-100); }
+    a { color: var(--texto-link); }
+    :focus-visible { outline: 3px solid var(--borda-foco); outline-offset: 2px; }
+    .temas { display: flex; gap: var(--espaco-2); }
+    .temas button { font: inherit; padding: var(--espaco-1) var(--espaco-3); border-radius: var(--raio-pilula); border: 1px solid var(--borda-padrao); background: var(--fundo-elevado); color: var(--texto-principal); cursor: pointer; }
+    .temas button[aria-pressed="true"] { background: var(--acao-primaria-fundo); color: var(--acao-primaria-texto); border-color: var(--acao-primaria-fundo); }
+    .grupo-cor { margin-bottom: var(--espaco-4); }
+    .faixa { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); border-radius: var(--raio-medio); overflow: hidden; box-shadow: var(--sombra-baixa); }
+    .faixa li { padding: var(--espaco-3); min-height: 5.5rem; display: flex; flex-direction: column; gap: 2px; }
+    .faixa .rotulo { font-weight: var(--fonte-peso-bold); }
+    .faixa code { color: inherit; opacity: .9; }
+    .faixa .nome { font-size: .65rem; opacity: .75; }
+    .linha-tipo { display: grid; grid-template-columns: minmax(10rem, 14rem) 1fr; gap: var(--espaco-4); align-items: baseline; border-bottom: 1px solid var(--borda-padrao); padding: var(--espaco-2) 0; }
+    .linha-tipo p { margin: 0; line-height: var(--fonte-altura-linha-justa); }
+    .pesos span { margin-right: var(--espaco-6); font-size: var(--fonte-tamanho-400); }
+    .grade { display: grid; gap: var(--espaco-6); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+    .barra { height: var(--espaco-3); background: var(--acao-primaria-fundo); border-radius: var(--raio-pequeno); }
+    .linha-esc { display: grid; grid-template-columns: 8rem 1fr; gap: var(--espaco-3); align-items: center; margin-bottom: var(--espaco-2); }
+    .caixas { display: flex; flex-wrap: wrap; gap: var(--espaco-4); }
+    .caixa { width: 6.5rem; height: 5rem; background: var(--fundo-elevado); border: 1px solid var(--borda-padrao); display: grid; place-items: center; text-align: center; padding: var(--espaco-1); }
+    .botao { font: inherit; font-weight: var(--fonte-peso-semibold); padding: var(--espaco-2) var(--espaco-4); border-radius: var(--raio-medio); border: 0; cursor: pointer; }
+    .botao-primario { background: var(--acao-primaria-fundo); color: var(--acao-primaria-texto); }
+    .botao-primario:hover { background: var(--acao-primaria-fundo-hover); }
+    .botao-destaque { background: var(--acao-destaque-fundo); color: var(--acao-destaque-texto); }
+    .botao-destaque:hover { background: var(--acao-destaque-fundo-hover); }
+    .botao-destrutivo { background: var(--acao-destrutiva-fundo); color: var(--acao-destrutiva-texto); }
+    .botao-destrutivo:hover { background: var(--acao-destrutiva-fundo-hover); }
+    .agente { background: var(--agente-fundo); color: var(--agente-texto); border-color: var(--agente-borda); }
+    ul.medidas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-1); }
+    .botao-neutro { background: transparent; color: var(--texto-principal); border: 1px solid var(--borda-padrao); }
+    .cartao { background: var(--fundo-elevado); border: 1px solid var(--borda-padrao); border-radius: var(--raio-grande); padding: var(--espaco-6); box-shadow: var(--sombra-media); }
+    .cartao p { color: var(--texto-secundario); }
+    .acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); }
+    label { display: block; font-weight: var(--fonte-peso-semibold); margin-bottom: var(--espaco-1); }
+    input[type="text"] { font: inherit; width: 100%; padding: var(--espaco-2) var(--espaco-3); border-radius: var(--raio-pequeno); border: 1px solid var(--borda-padrao); background: var(--fundo-base); color: var(--texto-principal); }
+    .ajuda { color: var(--texto-secundario); font-size: var(--fonte-tamanho-200); margin: var(--espaco-1) 0 0; }
+    .alerta { border: 1px solid; border-left-width: 4px; border-radius: var(--raio-pequeno); padding: var(--espaco-3) var(--espaco-4); margin-bottom: var(--espaco-3); }
+    .estado-sucesso { background: var(--estado-sucesso-fundo); color: var(--estado-sucesso-texto); border-color: var(--estado-sucesso-borda); }
+    .estado-erro { background: var(--estado-erro-fundo); color: var(--estado-erro-texto); border-color: var(--estado-erro-borda); }
+    .estado-aviso { background: var(--estado-aviso-fundo); color: var(--estado-aviso-texto); border-color: var(--estado-aviso-borda); }
+    .estado-info { background: var(--estado-info-fundo); color: var(--estado-info-texto); border-color: var(--estado-info-borda); }
+    .sutil { background: var(--fundo-sutil); border-radius: var(--raio-medio); padding: var(--espaco-4); }
+    .rolagem { overflow-x: auto; }
+    table.contraste { border-collapse: collapse; width: 100%; font-size: var(--fonte-tamanho-200); }
+    table.contraste th, table.contraste td { text-align: left; padding: var(--espaco-2); border-bottom: 1px solid var(--borda-padrao); }
+    table.contraste th[scope="row"] { font-weight: var(--fonte-peso-regular); }
+    td.ok::before { content: "✓ "; color: var(--estado-sucesso-texto); }
+    td.falha { color: var(--estado-erro-texto); font-weight: var(--fonte-peso-bold); }
+    footer { margin-top: var(--espaco-12); color: var(--texto-secundario); font-size: var(--fonte-tamanho-200); border-top: 1px solid var(--borda-padrao); padding-top: var(--espaco-4); }
+    @media (max-width: 40rem) { .linha-tipo { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="topo">
+      <div>
+        <h1>Identidade Baia Harness</h1>
+        <p class="sub">Identidade de exemplo do Baia Harness: símbolo e palavra próprios, com as cores e a tipografia do manual de aplicação da marca IFSul. Troque pela do seu projeto.</p>
+      </div>
+      <div class="temas" role="group" aria-label="Tema">
+        <button type="button" data-tema="" aria-pressed="true">Sistema</button>
+        <button type="button" data-tema="claro" aria-pressed="false">Claro</button>
+        <button type="button" data-tema="escuro" aria-pressed="false">Escuro</button>
+      </div>
+    </header>
+
+    <section aria-labelledby="t-paleta">
+      <h2 id="t-paleta">Paleta</h2>
+      <p class="sub">Cores primitivas. ★ marca valor oficial; passe o mouse para ver a origem de cada uma. Na interface, use os tokens semânticos.</p>
+      
+      <div class="grupo-cor">
+        <h3>verde</h3>
+        <ul class="faixa">
+          <li style="background: var(--cor-verde-50); color: #000000" title="Mistura com branco de 92% sobre cor.verde.500.">
+            <span class="rotulo">50</span>
+            <code>#eef7f0</code>
+            <code class="nome">cor.verde.50</code>
+          </li>
+          <li style="background: var(--cor-verde-100); color: #000000" title="Mistura com branco de 84% sobre cor.verde.500.">
+            <span class="rotulo">100</span>
+            <code>#deefe1</code>
+            <code class="nome">cor.verde.100</code>
+          </li>
+          <li style="background: var(--cor-verde-200); color: #000000" title="Mistura com branco de 66% sobre cor.verde.500.">
+            <span class="rotulo">200</span>
+            <code>#b8debe</code>
+            <code class="nome">cor.verde.200</code>
+          </li>
+          <li style="background: var(--cor-verde-300); color: #000000" title="Mistura com branco de 46% sobre cor.verde.500.">
+            <span class="rotulo">300</span>
+            <code>#8fcb98</code>
+            <code class="nome">cor.verde.300</code>
+          </li>
+          <li style="background: var(--cor-verde-400); color: #000000" title="Mistura com branco de 22% sobre cor.verde.500.">
+            <span class="rotulo">400</span>
+            <code>#5db36b</code>
+            <code class="nome">cor.verde.400</code>
+          </li>
+          <li style="background: var(--cor-verde-500); color: #000000" title="Verde oficial do IF (HEX #2f9e41, Pantone 362 C). Fonte: Manual de aplicação da marca IFSul, v. 01 (dez. 2023), p. 24; o mesmo valor do Manual de Aplicação da Marca IF (MEC, 2015). Sozinho, com texto branco, tem contraste 3,45:1: não serve para texto pequeno.">
+            <span class="rotulo">500 ★</span>
+            <code>#2f9e41</code>
+            <code class="nome">cor.verde.500</code>
+          </li>
+          <li style="background: var(--cor-verde-600); color: #ffffff" title="Mistura com preto de 18% sobre cor.verde.500.">
+            <span class="rotulo">600</span>
+            <code>#278235</code>
+            <code class="nome">cor.verde.600</code>
+          </li>
+          <li style="background: var(--cor-verde-700); color: #ffffff" title="Mistura com preto de 34% sobre cor.verde.500.">
+            <span class="rotulo">700</span>
+            <code>#1f682b</code>
+            <code class="nome">cor.verde.700</code>
+          </li>
+          <li style="background: var(--cor-verde-800); color: #ffffff" title="Mistura com preto de 52% sobre cor.verde.500.">
+            <span class="rotulo">800</span>
+            <code>#174c1f</code>
+            <code class="nome">cor.verde.800</code>
+          </li>
+          <li style="background: var(--cor-verde-900); color: #ffffff" title="Mistura com preto de 70% sobre cor.verde.500.">
+            <span class="rotulo">900</span>
+            <code>#0e2f14</code>
+            <code class="nome">cor.verde.900</code>
+          </li>
+        </ul>
+      </div>
+      <div class="grupo-cor">
+        <h3>vermelho</h3>
+        <ul class="faixa">
+          <li style="background: var(--cor-vermelho-50); color: #000000" title="Mistura com branco de 92% sobre cor.vermelho.500.">
+            <span class="rotulo">50</span>
+            <code>#fbeded</code>
+            <code class="nome">cor.vermelho.50</code>
+          </li>
+          <li style="background: var(--cor-vermelho-100); color: #000000" title="Mistura com branco de 84% sobre cor.vermelho.500.">
+            <span class="rotulo">100</span>
+            <code>#f7dadb</code>
+            <code class="nome">cor.vermelho.100</code>
+          </li>
+          <li style="background: var(--cor-vermelho-200); color: #000000" title="Mistura com branco de 66% sobre cor.vermelho.500.">
+            <span class="rotulo">200</span>
+            <code>#eeb1b3</code>
+            <code class="nome">cor.vermelho.200</code>
+          </li>
+          <li style="background: var(--cor-vermelho-300); color: #000000" title="Mistura com branco de 46% sobre cor.vermelho.500.">
+            <span class="rotulo">300</span>
+            <code>#e48386</code>
+            <code class="nome">cor.vermelho.300</code>
+          </li>
+          <li style="background: var(--cor-vermelho-400); color: #000000" title="Mistura com branco de 22% sobre cor.vermelho.500.">
+            <span class="rotulo">400</span>
+            <code>#d84c50</code>
+            <code class="nome">cor.vermelho.400</code>
+          </li>
+          <li style="background: var(--cor-vermelho-500); color: #ffffff" title="Vermelho oficial do IF (HEX #cd191e, Pantone 187 C). Fonte: Manual de aplicação da marca IFSul, v. 01 (dez. 2023), p. 24; o mesmo valor do Manual de Aplicação da Marca IF (MEC, 2015).">
+            <span class="rotulo">500 ★</span>
+            <code>#cd191e</code>
+            <code class="nome">cor.vermelho.500</code>
+          </li>
+          <li style="background: var(--cor-vermelho-600); color: #ffffff" title="Mistura com preto de 18% sobre cor.vermelho.500.">
+            <span class="rotulo">600</span>
+            <code>#a81519</code>
+            <code class="nome">cor.vermelho.600</code>
+          </li>
+          <li style="background: var(--cor-vermelho-700); color: #ffffff" title="Mistura com preto de 34% sobre cor.vermelho.500.">
+            <span class="rotulo">700</span>
+            <code>#871114</code>
+            <code class="nome">cor.vermelho.700</code>
+          </li>
+          <li style="background: var(--cor-vermelho-800); color: #ffffff" title="Mistura com preto de 52% sobre cor.vermelho.500.">
+            <span class="rotulo">800</span>
+            <code>#620c0e</code>
+            <code class="nome">cor.vermelho.800</code>
+          </li>
+          <li style="background: var(--cor-vermelho-900); color: #ffffff" title="Mistura com preto de 70% sobre cor.vermelho.500.">
+            <span class="rotulo">900</span>
+            <code>#3e0809</code>
+            <code class="nome">cor.vermelho.900</code>
+          </li>
+        </ul>
+      </div>
+      <div class="grupo-cor">
+        <h3>amarelo</h3>
+        <ul class="faixa">
+          <li style="background: var(--cor-amarelo-50); color: #000000" title="Mistura com branco de 92% sobre cor.amarelo.500.">
+            <span class="rotulo">50</span>
+            <code>#fcf7eb</code>
+            <code class="nome">cor.amarelo.50</code>
+          </li>
+          <li style="background: var(--cor-amarelo-100); color: #000000" title="Mistura com branco de 84% sobre cor.amarelo.500.">
+            <span class="rotulo">100</span>
+            <code>#f9efd6</code>
+            <code class="nome">cor.amarelo.100</code>
+          </li>
+          <li style="background: var(--cor-amarelo-200); color: #000000" title="Mistura com branco de 66% sobre cor.amarelo.500.">
+            <span class="rotulo">200</span>
+            <code>#f2dda8</code>
+            <code class="nome">cor.amarelo.200</code>
+          </li>
+          <li style="background: var(--cor-amarelo-300); color: #000000" title="Mistura com branco de 46% sobre cor.amarelo.500.">
+            <span class="rotulo">300</span>
+            <code>#eac875</code>
+            <code class="nome">cor.amarelo.300</code>
+          </li>
+          <li style="background: var(--cor-amarelo-400); color: #000000" title="Mistura com branco de 22% sobre cor.amarelo.500.">
+            <span class="rotulo">400</span>
+            <code>#e1b038</code>
+            <code class="nome">cor.amarelo.400</code>
+          </li>
+          <li style="background: var(--cor-amarelo-500); color: #000000" title="Escolha do modelo: o manual não define cor de aviso.">
+            <span class="rotulo">500</span>
+            <code>#d99a00</code>
+            <code class="nome">cor.amarelo.500</code>
+          </li>
+          <li style="background: var(--cor-amarelo-600); color: #000000" title="Mistura com preto de 18% sobre cor.amarelo.500.">
+            <span class="rotulo">600</span>
+            <code>#b27e00</code>
+            <code class="nome">cor.amarelo.600</code>
+          </li>
+          <li style="background: var(--cor-amarelo-700); color: #ffffff" title="Mistura com preto de 34% sobre cor.amarelo.500.">
+            <span class="rotulo">700</span>
+            <code>#8f6600</code>
+            <code class="nome">cor.amarelo.700</code>
+          </li>
+          <li style="background: var(--cor-amarelo-800); color: #ffffff" title="Mistura com preto de 52% sobre cor.amarelo.500.">
+            <span class="rotulo">800</span>
+            <code>#684a00</code>
+            <code class="nome">cor.amarelo.800</code>
+          </li>
+          <li style="background: var(--cor-amarelo-900); color: #ffffff" title="Mistura com preto de 70% sobre cor.amarelo.500.">
+            <span class="rotulo">900</span>
+            <code>#412e00</code>
+            <code class="nome">cor.amarelo.900</code>
+          </li>
+        </ul>
+      </div>
+      <div class="grupo-cor">
+        <h3>azul</h3>
+        <ul class="faixa">
+          <li style="background: var(--cor-azul-50); color: #000000" title="Mistura com branco de 92% sobre cor.azul.500.">
+            <span class="rotulo">50</span>
+            <code>#edf3f9</code>
+            <code class="nome">cor.azul.50</code>
+          </li>
+          <li style="background: var(--cor-azul-100); color: #000000" title="Mistura com branco de 84% sobre cor.azul.500.">
+            <span class="rotulo">100</span>
+            <code>#dbe8f3</code>
+            <code class="nome">cor.azul.100</code>
+          </li>
+          <li style="background: var(--cor-azul-200); color: #000000" title="Mistura com branco de 66% sobre cor.azul.500.">
+            <span class="rotulo">200</span>
+            <code>#b3cee5</code>
+            <code class="nome">cor.azul.200</code>
+          </li>
+          <li style="background: var(--cor-azul-300); color: #000000" title="Mistura com branco de 46% sobre cor.azul.500.">
+            <span class="rotulo">300</span>
+            <code>#86b1d5</code>
+            <code class="nome">cor.azul.300</code>
+          </li>
+          <li style="background: var(--cor-azul-400); color: #000000" title="Mistura com branco de 22% sobre cor.azul.500.">
+            <span class="rotulo">400</span>
+            <code>#508fc3</code>
+            <code class="nome">cor.azul.400</code>
+          </li>
+          <li style="background: var(--cor-azul-500); color: #ffffff" title="Escolha do modelo: o manual não define cor de informação nem de foco.">
+            <span class="rotulo">500</span>
+            <code>#1f6fb2</code>
+            <code class="nome">cor.azul.500</code>
+          </li>
+          <li style="background: var(--cor-azul-600); color: #ffffff" title="Mistura com preto de 18% sobre cor.azul.500.">
+            <span class="rotulo">600</span>
+            <code>#195b92</code>
+            <code class="nome">cor.azul.600</code>
+          </li>
+          <li style="background: var(--cor-azul-700); color: #ffffff" title="Mistura com preto de 34% sobre cor.azul.500.">
+            <span class="rotulo">700</span>
+            <code>#144975</code>
+            <code class="nome">cor.azul.700</code>
+          </li>
+          <li style="background: var(--cor-azul-800); color: #ffffff" title="Mistura com preto de 52% sobre cor.azul.500.">
+            <span class="rotulo">800</span>
+            <code>#0f3555</code>
+            <code class="nome">cor.azul.800</code>
+          </li>
+          <li style="background: var(--cor-azul-900); color: #ffffff" title="Mistura com preto de 70% sobre cor.azul.500.">
+            <span class="rotulo">900</span>
+            <code>#092135</code>
+            <code class="nome">cor.azul.900</code>
+          </li>
+        </ul>
+      </div>
+      <div class="grupo-cor">
+        <h3>baio</h3>
+        <ul class="faixa">
+          <li style="background: var(--cor-baio-50); color: #000000" title="Mistura com branco de 92% sobre cor.baio.500.">
+            <span class="rotulo">50</span>
+            <code>#f8f5f0</code>
+            <code class="nome">cor.baio.50</code>
+          </li>
+          <li style="background: var(--cor-baio-100); color: #000000" title="Mistura com branco de 84% sobre cor.baio.500.">
+            <span class="rotulo">100</span>
+            <code>#f2ebe1</code>
+            <code class="nome">cor.baio.100</code>
+          </li>
+          <li style="background: var(--cor-baio-200); color: #000000" title="Mistura com branco de 66% sobre cor.baio.500.">
+            <span class="rotulo">200</span>
+            <code>#e3d4c0</code>
+            <code class="nome">cor.baio.200</code>
+          </li>
+          <li style="background: var(--cor-baio-300); color: #000000" title="Mistura com branco de 46% sobre cor.baio.500.">
+            <span class="rotulo">300</span>
+            <code>#d3bb9b</code>
+            <code class="nome">cor.baio.300</code>
+          </li>
+          <li style="background: var(--cor-baio-400); color: #000000" title="Mistura com branco de 22% sobre cor.baio.500.">
+            <span class="rotulo">400</span>
+            <code>#bf9d6f</code>
+            <code class="nome">cor.baio.400</code>
+          </li>
+          <li style="background: var(--cor-baio-500); color: #000000" title="Escolha do modelo: o pelo da mascote Baia, o baio dos gaúchos (decisão 35). O manual não define marrom; esta família só pinta a mascote, pelos tokens mascote.*.">
+            <span class="rotulo">500</span>
+            <code>#ad8146</code>
+            <code class="nome">cor.baio.500</code>
+          </li>
+          <li style="background: var(--cor-baio-600); color: #ffffff" title="Mistura com preto de 18% sobre cor.baio.500.">
+            <span class="rotulo">600</span>
+            <code>#8e6a39</code>
+            <code class="nome">cor.baio.600</code>
+          </li>
+          <li style="background: var(--cor-baio-700); color: #ffffff" title="Mistura com preto de 34% sobre cor.baio.500.">
+            <span class="rotulo">700</span>
+            <code>#72552e</code>
+            <code class="nome">cor.baio.700</code>
+          </li>
+          <li style="background: var(--cor-baio-800); color: #ffffff" title="Mistura com preto de 52% sobre cor.baio.500.">
+            <span class="rotulo">800</span>
+            <code>#533e22</code>
+            <code class="nome">cor.baio.800</code>
+          </li>
+          <li style="background: var(--cor-baio-900); color: #ffffff" title="Mistura com preto de 70% sobre cor.baio.500.">
+            <span class="rotulo">900</span>
+            <code>#342715</code>
+            <code class="nome">cor.baio.900</code>
+          </li>
+        </ul>
+      </div>
+      <div class="grupo-cor">
+        <h3>cinza</h3>
+        <ul class="faixa">
+          <li style="background: var(--cor-cinza-50); color: #000000">
+            <span class="rotulo">50</span>
+            <code>#f7f8f7</code>
+            <code class="nome">cor.cinza.50</code>
+          </li>
+          <li style="background: var(--cor-cinza-100); color: #000000">
+            <span class="rotulo">100</span>
+            <code>#eef0ef</code>
+            <code class="nome">cor.cinza.100</code>
+          </li>
+          <li style="background: var(--cor-cinza-200); color: #000000">
+            <span class="rotulo">200</span>
+            <code>#dde1df</code>
+            <code class="nome">cor.cinza.200</code>
+          </li>
+          <li style="background: var(--cor-cinza-300); color: #000000">
+            <span class="rotulo">300</span>
+            <code>#c3c9c6</code>
+            <code class="nome">cor.cinza.300</code>
+          </li>
+          <li style="background: var(--cor-cinza-400); color: #000000">
+            <span class="rotulo">400</span>
+            <code>#9aa29e</code>
+            <code class="nome">cor.cinza.400</code>
+          </li>
+          <li style="background: var(--cor-cinza-500); color: #ffffff">
+            <span class="rotulo">500</span>
+            <code>#6f7773</code>
+            <code class="nome">cor.cinza.500</code>
+          </li>
+          <li style="background: var(--cor-cinza-600); color: #ffffff">
+            <span class="rotulo">600</span>
+            <code>#555c58</code>
+            <code class="nome">cor.cinza.600</code>
+          </li>
+          <li style="background: var(--cor-cinza-700); color: #ffffff">
+            <span class="rotulo">700</span>
+            <code>#3f4542</code>
+            <code class="nome">cor.cinza.700</code>
+          </li>
+          <li style="background: var(--cor-cinza-800); color: #ffffff">
+            <span class="rotulo">800</span>
+            <code>#2a2f2c</code>
+            <code class="nome">cor.cinza.800</code>
+          </li>
+          <li style="background: var(--cor-cinza-900); color: #ffffff">
+            <span class="rotulo">900</span>
+            <code>#1a1d1b</code>
+            <code class="nome">cor.cinza.900</code>
+          </li>
+          <li style="background: var(--cor-cinza-950); color: #ffffff">
+            <span class="rotulo">950</span>
+            <code>#111312</code>
+            <code class="nome">cor.cinza.950</code>
+          </li>
+        </ul>
+      </div>
+      <div class="grupo-cor">
+        <h3>base</h3>
+        <ul class="faixa">
+          <li style="background: var(--cor-preto); color: #ffffff" title="Preto oficial do IF (HEX #000000, Pantone Process Black C). Fonte: Manual de aplicação da marca IFSul, v. 01 (dez. 2023), p. 24; o mesmo valor do Manual de Aplicação da Marca IF (MEC, 2015).">
+            <span class="rotulo">preto ★</span>
+            <code>#000000</code>
+            <code class="nome">cor.preto</code>
+          </li>
+          <li style="background: var(--cor-branco); color: #000000" title="Branco. O manual usa o branco nas versões negativas da marca.">
+            <span class="rotulo">branco</span>
+            <code>#ffffff</code>
+            <code class="nome">cor.branco</code>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-tipos">
+      <h2 id="t-tipos">Tipografia</h2>
+      <p class="sub"><code>fonte.familia.base</code>: Open Sans, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif</p>
+      <p class="pesos"><span style="font-weight: var(--fonte-peso-regular)">Regular</span><span style="font-weight: var(--fonte-peso-semibold)">Semibold</span><span style="font-weight: var(--fonte-peso-bold)">Bold</span></p>
+      
+      <div class="linha-tipo">
+        <code>fonte.tamanho.700 · 2.5rem</code>
+        <p style="font-size: var(--fonte-tamanho-700)">Programação agêntica, com identidade própria</p>
+      </div>
+      <div class="linha-tipo">
+        <code>fonte.tamanho.600 · 2rem</code>
+        <p style="font-size: var(--fonte-tamanho-600)">Programação agêntica, com identidade própria</p>
+      </div>
+      <div class="linha-tipo">
+        <code>fonte.tamanho.500 · 1.5rem</code>
+        <p style="font-size: var(--fonte-tamanho-500)">Programação agêntica, com identidade própria</p>
+      </div>
+      <div class="linha-tipo">
+        <code>fonte.tamanho.400 · 1.25rem</code>
+        <p style="font-size: var(--fonte-tamanho-400)">Programação agêntica, com identidade própria</p>
+      </div>
+      <div class="linha-tipo">
+        <code>fonte.tamanho.300 · 1rem</code>
+        <p style="font-size: var(--fonte-tamanho-300)">Programação agêntica, com identidade própria</p>
+      </div>
+      <div class="linha-tipo">
+        <code>fonte.tamanho.200 · 0.875rem</code>
+        <p style="font-size: var(--fonte-tamanho-200)">Programação agêntica, com identidade própria</p>
+      </div>
+      <div class="linha-tipo">
+        <code>fonte.tamanho.100 · 0.75rem</code>
+        <p style="font-size: var(--fonte-tamanho-100)">Programação agêntica, com identidade própria</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-forma">
+      <h2 id="t-forma">Espaço, raio e sombra</h2>
+      <div class="grade">
+        <div>
+          <h3>Espaço</h3>
+          
+          <div class="linha-esc"><code>espaco.0</code><div class="barra" style="width: var(--espaco-0)"></div></div>
+          <div class="linha-esc"><code>espaco.1</code><div class="barra" style="width: var(--espaco-1)"></div></div>
+          <div class="linha-esc"><code>espaco.2</code><div class="barra" style="width: var(--espaco-2)"></div></div>
+          <div class="linha-esc"><code>espaco.3</code><div class="barra" style="width: var(--espaco-3)"></div></div>
+          <div class="linha-esc"><code>espaco.4</code><div class="barra" style="width: var(--espaco-4)"></div></div>
+          <div class="linha-esc"><code>espaco.6</code><div class="barra" style="width: var(--espaco-6)"></div></div>
+          <div class="linha-esc"><code>espaco.8</code><div class="barra" style="width: var(--espaco-8)"></div></div>
+          <div class="linha-esc"><code>espaco.12</code><div class="barra" style="width: var(--espaco-12)"></div></div>
+        </div>
+        <div>
+          <h3>Raio</h3>
+          <div class="caixas">
+            <div class="caixa" style="border-radius: var(--raio-nenhum)"><code>raio.nenhum</code></div>
+            <div class="caixa" style="border-radius: var(--raio-pequeno)"><code>raio.pequeno</code></div>
+            <div class="caixa" style="border-radius: var(--raio-medio)"><code>raio.medio</code></div>
+            <div class="caixa" style="border-radius: var(--raio-grande)"><code>raio.grande</code></div>
+            <div class="caixa" style="border-radius: var(--raio-pilula)"><code>raio.pilula</code></div>
+          </div>
+        </div>
+        <div>
+          <h3>Sombra</h3>
+          <div class="caixas">
+            <div class="caixa" style="box-shadow: var(--sombra-baixa); border-radius: var(--raio-medio)"><code>sombra.baixa</code></div>
+            <div class="caixa" style="box-shadow: var(--sombra-media); border-radius: var(--raio-medio)"><code>sombra.media</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-layout">
+      <h2 id="t-layout">Layout e duração</h2>
+      <p class="sub">Medidas da norma de telas e durações de transição. Os cortes de largura não entram em media query (o CSS não lê variável ali): use o valor.</p>
+      <div class="grade">
+        <div>
+          <h3>Layout</h3>
+          <ul class="medidas">
+          <li><code>layout.alvo-toque</code> · 44px</li>
+          <li><code>layout.linha-densa</code> · 36px</li>
+          <li><code>layout.menu.largura</code> · 232px</li>
+          <li><code>layout.menu.largura-compacta</code> · 64px</li>
+          <li><code>layout.painel.largura</code> · 468px</li>
+          <li><code>layout.barra.altura</code> · 52px</li>
+          <li><code>layout.corte.estreito</code> · 640px</li>
+          <li><code>layout.corte.medio</code> · 1024px</li>
+          <li><code>layout.corte.largo</code> · 1280px</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Duração</h3>
+          <ul class="medidas">
+          <li><code>duracao.rapida</code> · 120ms</li>
+          <li><code>duracao.media</code> · 200ms</li>
+          <li><code>duracao.lenta</code> · 320ms</li>
+          <li><code>duracao.espera-agente</code> · 2400ms</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-comp">
+      <h2 id="t-comp">Componentes</h2>
+      <div class="grade">
+        <div class="cartao">
+          <h3>Matrícula na disciplina</h3>
+          <p>Um cartão em <code>fundo.elevado</code>, com texto secundário e as ações da identidade.</p>
+          <div class="acoes">
+            <button type="button" class="botao botao-primario">Confirmar</button>
+            <button type="button" class="botao botao-destaque">Cancelar matrícula</button>
+            <button type="button" class="botao botao-destrutivo">Apagar rascunho</button>
+            <button type="button" class="botao botao-neutro">Voltar</button>
+          </div>
+        </div>
+        <div>
+          <label for="campo-nome">Nome do grupo</label>
+          <input id="campo-nome" type="text" placeholder="Ex.: grupo 3">
+          <p class="ajuda">Texto de ajuda em <code>texto.secundario</code>. Veja também <a href="#t-contraste">a tabela de contraste</a>.</p>
+          <div class="sutil" style="margin-top: var(--espaco-4)">Área em <code>fundo.sutil</code>.</div>
+        </div>
+        <div>
+          <div class="alerta estado-sucesso" role="status">Sucesso: entrega registrada.</div>
+          <div class="alerta estado-erro" role="alert">Erro: o arquivo não foi enviado.</div>
+          <div class="alerta estado-aviso">Aviso: o prazo termina amanhã.</div>
+          <div class="alerta estado-info">Informação: a aula de hoje é no laboratório.</div>
+          <div class="alerta agente">Sugerido por agente: resumo da entrega, para revisar antes de enviar.</div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-contraste">
+      <h2 id="t-contraste">Contraste (WCAG 2.2 AA)</h2>
+      <p class="sub">Calculado na geração, para os pares de <code>tokens/pares-de-contraste.json</code>. O teste falha se um par fica abaixo do mínimo.</p>
+      <div class="rolagem">
+      <table class="contraste">
+        <thead><tr><th scope="col">Par</th><th scope="col">Mínimo</th><th scope="col">claro</th><th scope="col">escuro</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>texto.principal</code> sobre <code>fundo.base</code></th><td>4,50:1</td><td class="ok">15,97:1</td><td class="ok">17,52:1</td></tr>
+          <tr><th scope="row"><code>texto.principal</code> sobre <code>fundo.elevado</code></th><td>4,50:1</td><td class="ok">17,00:1</td><td class="ok">15,97:1</td></tr>
+          <tr><th scope="row"><code>texto.principal</code> sobre <code>fundo.sutil</code></th><td>4,50:1</td><td class="ok">14,85:1</td><td class="ok">12,80:1</td></tr>
+          <tr><th scope="row"><code>texto.secundario</code> sobre <code>fundo.base</code></th><td>4,50:1</td><td class="ok">6,45:1</td><td class="ok">11,10:1</td></tr>
+          <tr><th scope="row"><code>texto.secundario</code> sobre <code>fundo.elevado</code></th><td>4,50:1</td><td class="ok">6,87:1</td><td class="ok">10,11:1</td></tr>
+          <tr><th scope="row"><code>texto.secundario</code> sobre <code>fundo.sutil</code></th><td>4,50:1</td><td class="ok">6,00:1</td><td class="ok">8,10:1</td></tr>
+          <tr><th scope="row"><code>texto.link</code> sobre <code>fundo.base</code></th><td>4,50:1</td><td class="ok">6,42:1</td><td class="ok">9,92:1</td></tr>
+          <tr><th scope="row"><code>texto.link</code> sobre <code>fundo.elevado</code></th><td>4,50:1</td><td class="ok">6,83:1</td><td class="ok">9,04:1</td></tr>
+          <tr><th scope="row"><code>acao.primaria.texto</code> sobre <code>acao.primaria.fundo</code></th><td>4,50:1</td><td class="ok">6,83:1</td><td class="ok">7,22:1</td></tr>
+          <tr><th scope="row"><code>acao.primaria.texto</code> sobre <code>acao.primaria.fundo-hover</code></th><td>4,50:1</td><td class="ok">10,05:1</td><td class="ok">9,92:1</td></tr>
+          <tr><th scope="row"><code>acao.destaque.texto</code> sobre <code>acao.destaque.fundo</code></th><td>4,50:1</td><td class="ok">5,59:1</td><td class="ok">7,01:1</td></tr>
+          <tr><th scope="row"><code>acao.destaque.texto</code> sobre <code>acao.destaque.fundo-hover</code></th><td>4,50:1</td><td class="ok">7,54:1</td><td class="ok">10,28:1</td></tr>
+          <tr><th scope="row"><code>estado.sucesso.texto</code> sobre <code>estado.sucesso.fundo</code></th><td>4,50:1</td><td class="ok">6,25:1</td><td class="ok">12,22:1</td></tr>
+          <tr><th scope="row"><code>estado.erro.texto</code> sobre <code>estado.erro.fundo</code></th><td>4,50:1</td><td class="ok">8,70:1</td><td class="ok">12,87:1</td></tr>
+          <tr><th scope="row"><code>estado.aviso.texto</code> sobre <code>estado.aviso.fundo</code></th><td>4,50:1</td><td class="ok">7,65:1</td><td class="ok">11,36:1</td></tr>
+          <tr><th scope="row"><code>estado.info.texto</code> sobre <code>estado.info.fundo</code></th><td>4,50:1</td><td class="ok">8,39:1</td><td class="ok">13,16:1</td></tr>
+          <tr><th scope="row"><code>borda.foco</code> sobre <code>fundo.base</code></th><td>3,00:1</td><td class="ok">4,96:1</td><td class="ok">8,23:1</td></tr>
+          <tr><th scope="row"><code>borda.foco</code> sobre <code>fundo.elevado</code></th><td>3,00:1</td><td class="ok">5,28:1</td><td class="ok">7,50:1</td></tr>
+          <tr><th scope="row"><code>texto.principal</code> sobre <code>interacao.hover</code></th><td>4,50:1</td><td class="ok">14,85:1</td><td class="ok">12,80:1</td></tr>
+          <tr><th scope="row"><code>texto.principal</code> sobre <code>interacao.pressionado</code></th><td>4,50:1</td><td class="ok">12,88:1</td><td class="ok">9,21:1</td></tr>
+          <tr><th scope="row"><code>acao.destrutiva.texto</code> sobre <code>acao.destrutiva.fundo</code></th><td>4,50:1</td><td class="ok">5,59:1</td><td class="ok">7,01:1</td></tr>
+          <tr><th scope="row"><code>acao.destrutiva.texto</code> sobre <code>acao.destrutiva.fundo-hover</code></th><td>4,50:1</td><td class="ok">7,54:1</td><td class="ok">10,28:1</td></tr>
+          <tr><th scope="row"><code>agente.texto</code> sobre <code>agente.fundo</code></th><td>4,50:1</td><td class="ok">8,39:1</td><td class="ok">13,16:1</td></tr>
+          <tr><th scope="row"><code>simbolo.cor</code> sobre <code>fundo.base</code></th><td>3,00:1</td><td class="ok">6,42:1</td><td class="ok">7,22:1</td></tr>
+          <tr><th scope="row"><code>simbolo.cor</code> sobre <code>fundo.elevado</code></th><td>3,00:1</td><td class="ok">6,83:1</td><td class="ok">6,58:1</td></tr>
+          <tr><th scope="row"><code>simbolo.cor</code> sobre <code>fundo.sutil</code></th><td>3,00:1</td><td class="ok">5,97:1</td><td class="ok">5,27:1</td></tr>
+          <tr><th scope="row"><code>simbolo.agente</code> sobre <code>fundo.base</code></th><td>3,00:1</td><td class="ok">4,96:1</td><td class="ok">8,23:1</td></tr>
+          <tr><th scope="row"><code>simbolo.agente</code> sobre <code>fundo.elevado</code></th><td>3,00:1</td><td class="ok">5,28:1</td><td class="ok">7,50:1</td></tr>
+          <tr><th scope="row"><code>simbolo.agente</code> sobre <code>fundo.sutil</code></th><td>3,00:1</td><td class="ok">4,62:1</td><td class="ok">6,01:1</td></tr>
+          <tr><th scope="row"><code>simbolo.trava</code> sobre <code>fundo.base</code></th><td>3,00:1</td><td class="ok">5,25:1</td><td class="ok">7,01:1</td></tr>
+          <tr><th scope="row"><code>simbolo.trava</code> sobre <code>fundo.elevado</code></th><td>3,00:1</td><td class="ok">5,59:1</td><td class="ok">6,39:1</td></tr>
+          <tr><th scope="row"><code>simbolo.trava</code> sobre <code>fundo.sutil</code></th><td>3,00:1</td><td class="ok">4,89:1</td><td class="ok">5,12:1</td></tr>
+          <tr><th scope="row"><code>texto.principal</code> sobre <code>agente.fundo</code></th><td>4,50:1</td><td class="ok">15,21:1</td><td class="ok">15,40:1</td></tr>
+          <tr><th scope="row"><code>texto.link</code> sobre <code>agente.fundo</code></th><td>4,50:1</td><td class="ok">6,11:1</td><td class="ok">8,72:1</td></tr>
+          <tr><th scope="row"><code>mascote.pelo</code> sobre <code>fundo.base</code></th><td>3,00:1</td><td class="ok">3,28:1</td><td class="ok">7,34:1</td></tr>
+          <tr><th scope="row"><code>mascote.pelo</code> sobre <code>fundo.elevado</code></th><td>3,00:1</td><td class="ok">3,50:1</td><td class="ok">6,69:1</td></tr>
+          <tr><th scope="row"><code>mascote.pelo</code> sobre <code>fundo.sutil</code></th><td>3,00:1</td><td class="ok">3,05:1</td><td class="ok">5,36:1</td></tr>
+          <tr><th scope="row"><code>mascote.nariz.repouso</code> sobre <code>mascote.focinho</code></th><td>3,00:1</td><td class="ok">6,28:1</td><td class="ok">6,28:1</td></tr>
+          <tr><th scope="row"><code>mascote.nariz.agente</code> sobre <code>mascote.focinho</code></th><td>3,00:1</td><td class="ok">4,86:1</td><td class="ok">4,86:1</td></tr>
+          <tr><th scope="row"><code>mascote.tinta</code> sobre <code>mascote.focinho</code></th><td>3,00:1</td><td class="ok">15,63:1</td><td class="ok">17,15:1</td></tr>
+          <tr><th scope="row"><code>mascote.tinta</code> sobre <code>mascote.pelo</code></th><td>3,00:1</td><td class="ok">4,86:1</td><td class="ok">7,34:1</td></tr>
+          <tr><th scope="row"><code>mascote.maquina</code> sobre <code>fundo.base</code></th><td>3,00:1</td><td class="ok">9,21:1</td><td class="ok">11,10:1</td></tr>
+          <tr><th scope="row"><code>mascote.maquina</code> sobre <code>fundo.elevado</code></th><td>3,00:1</td><td class="ok">9,81:1</td><td class="ok">10,11:1</td></tr>
+          <tr><th scope="row"><code>mascote.maquina</code> sobre <code>fundo.sutil</code></th><td>3,00:1</td><td class="ok">8,57:1</td><td class="ok">8,10:1</td></tr>
+          <tr><th scope="row"><code>mascote.selo</code> sobre <code>mascote.maquina</code></th><td>3,00:1</td><td class="ok">9,02:1</td><td class="ok">11,10:1</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <footer>
+      <p>Gerado por geradores/gerar.mjs a partir de tokens/. Não edite à mão: troque os tokens e rode npm run gerar.</p>
+      <p>Esta página não traz logotipo nem arquivo de marca: a marca pertence à instituição dona da identidade e se usa a partir dos arquivos oficiais dela.</p>
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const botoes = document.querySelectorAll('.temas button');
+      for (const b of botoes) {
+        b.addEventListener('click', () => {
+          const tema = b.dataset.tema;
+          if (tema) document.documentElement.dataset.tema = tema;
+          else delete document.documentElement.dataset.tema;
+          for (const o of botoes) o.setAttribute('aria-pressed', String(o === b));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

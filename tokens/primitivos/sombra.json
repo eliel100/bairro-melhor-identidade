@@ -1,0 +1,33 @@
+{
+  "sombra": {
+    "$type": "shadow",
+    "$description": "Escolha do modelo.",
+    "baixa": {
+      "$value": {
+        "color": "#0000001f",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 1, "unit": "px" },
+        "blur": { "value": 3, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      }
+    },
+    "media": {
+      "$value": [
+        {
+          "color": "#0000001a",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 4, "unit": "px" },
+          "blur": { "value": 8, "unit": "px" },
+          "spread": { "value": -2, "unit": "px" }
+        },
+        {
+          "color": "#0000000f",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 4, "unit": "px" },
+          "spread": { "value": -2, "unit": "px" }
+        }
+      ]
+    }
+  }
+}

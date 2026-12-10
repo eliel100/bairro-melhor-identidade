@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Loja da Ana">
+  <!-- Logotipo inventado para o exemplo do modelo: uma sacola. Para uso sobre fundo claro. -->
+  <path d="M14 18h20l2 22H12z" fill="#7a2fb5"/>
+  <path d="M18 18v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#7a2fb5" stroke-width="3" stroke-linecap="round"/>
+</svg>

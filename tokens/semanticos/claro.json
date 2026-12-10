@@ -1,0 +1,205 @@
+{
+  "$description": "Tema claro (padrão). Cada token aponta para um primitivo; troque o alvo, não o nome.",
+  "fundo": {
+    "$type": "color",
+    "base": {
+      "$value": "{cor.cinza.50}"
+    },
+    "elevado": {
+      "$value": "{cor.branco}"
+    },
+    "sutil": {
+      "$value": "{cor.cinza.100}"
+    }
+  },
+  "texto": {
+    "$type": "color",
+    "principal": {
+      "$value": "{cor.cinza.900}"
+    },
+    "secundario": {
+      "$value": "{cor.cinza.600}"
+    },
+    "link": {
+      "$value": "{cor.verde.700}"
+    }
+  },
+  "borda": {
+    "$type": "color",
+    "padrao": {
+      "$value": "{cor.cinza.300}"
+    },
+    "foco": {
+      "$value": "{cor.azul.500}",
+      "$description": "Contorno de foco do teclado; contraste mínimo de 3:1 com o fundo (WCAG 1.4.11)."
+    }
+  },
+  "acao": {
+    "$type": "color",
+    "primaria": {
+      "$description": "Ação principal: botão de confirmar, salvar, avançar.",
+      "fundo": {
+        "$value": "{cor.verde.700}"
+      },
+      "fundo-hover": {
+        "$value": "{cor.verde.800}"
+      },
+      "texto": {
+        "$value": "{cor.branco}"
+      }
+    },
+    "destaque": {
+      "$description": "Ação de destaque, no vermelho da marca: no máximo uma por tela (docs/interface.md).",
+      "fundo": {
+        "$value": "{cor.vermelho.500}"
+      },
+      "fundo-hover": {
+        "$value": "{cor.vermelho.600}"
+      },
+      "texto": {
+        "$value": "{cor.branco}"
+      }
+    },
+    "destrutiva": {
+      "$description": "Ação destrutiva (apagar, cancelar de vez): pode repetir, por exemplo em toda linha de uma tabela, sempre com a confirmação que mostra o efeito.",
+      "fundo": {
+        "$value": "{cor.vermelho.500}"
+      },
+      "fundo-hover": {
+        "$value": "{cor.vermelho.600}"
+      },
+      "texto": {
+        "$value": "{cor.branco}"
+      }
+    }
+  },
+  "estado": {
+    "$type": "color",
+    "sucesso": {
+      "fundo": {
+        "$value": "{cor.verde.50}"
+      },
+      "texto": {
+        "$value": "{cor.verde.700}"
+      },
+      "borda": {
+        "$value": "{cor.verde.300}"
+      }
+    },
+    "erro": {
+      "fundo": {
+        "$value": "{cor.vermelho.50}"
+      },
+      "texto": {
+        "$value": "{cor.vermelho.700}"
+      },
+      "borda": {
+        "$value": "{cor.vermelho.300}"
+      }
+    },
+    "aviso": {
+      "fundo": {
+        "$value": "{cor.amarelo.50}"
+      },
+      "texto": {
+        "$value": "{cor.amarelo.800}"
+      },
+      "borda": {
+        "$value": "{cor.amarelo.300}"
+      }
+    },
+    "info": {
+      "fundo": {
+        "$value": "{cor.azul.50}"
+      },
+      "texto": {
+        "$value": "{cor.azul.700}"
+      },
+      "borda": {
+        "$value": "{cor.azul.300}"
+      }
+    }
+  },
+  "interacao": {
+    "$type": "color",
+    "$description": "Fundos dos estados de interação de linhas, itens de menu e controles sem cor própria.",
+    "hover": {
+      "$value": "{cor.cinza.100}"
+    },
+    "pressionado": {
+      "$value": "{cor.cinza.200}"
+    },
+    "esqueleto": {
+      "$value": "{cor.cinza.200}",
+      "$description": "Bloco de esqueleto enquanto o conteúdo carrega."
+    }
+  },
+  "agente": {
+    "$type": "color",
+    "$description": "Participação de agente num conteúdo (sugestão, texto, análise), na família do azul de estado.info: participação de agente é informação, não aviso nem aprovação (docs/normas/participacao-de-agente.md).",
+    "fundo": {
+      "$value": "{cor.azul.50}"
+    },
+    "texto": {
+      "$value": "{cor.azul.700}"
+    },
+    "borda": {
+      "$value": "{cor.azul.300}"
+    }
+  },
+  "simbolo": {
+    "$type": "color",
+    "$description": "Cores do símbolo da marca (marca/). Objeto gráfico: 3:1 contra os fundos (WCAG 1.4.11), nunca texto.",
+    "cor": {
+      "$value": "{cor.verde.700}",
+      "$description": "Os cantos e a peça, nos estados livre e pessoa."
+    },
+    "agente": {
+      "$value": "{cor.azul.500}",
+      "$description": "A peça em losango do estado de agente."
+    },
+    "trava": {
+      "$value": "{cor.vermelho.500}",
+      "$description": "A moldura fechada do estado em que uma trava recusou."
+    }
+  },
+  "mascote": {
+    "$type": "color",
+    "$description": "Cores da mascote Baia (marca/fonte/mascote/, docs/marca.md, \"A mascote\"). Personagem, não sinal da marca: os cantos e a moldura dela usam simbolo.cor e simbolo.trava.",
+    "pelo": {
+      "$value": "{cor.baio.500}",
+      "$description": "O pelo: crânio, orelhas, corpo, patas e cauda. Objeto gráfico: 3:1 contra os fundos."
+    },
+    "sombra": {
+      "$value": "{cor.baio.800}",
+      "$description": "O interior das orelhas e as manchas na base dos bigodes. Decorativo: a forma não depende dele."
+    },
+    "focinho": {
+      "$value": "{cor.baio.50}",
+      "$description": "O focinho claro, o brilho dos olhos, a esclera da atenta e o peito."
+    },
+    "tinta": {
+      "$value": "{cor.cinza.900}",
+      "$description": "Olhos, boca, nariz da firme (trava recusou) e ponta da cauda."
+    },
+    "nariz": {
+      "$description": "O nariz em losango, na cor do estado; mede-se contra o focinho, que é o mesmo nos dois temas. Na firme (trava recusou), o nariz é mascote.tinta.",
+      "repouso": {
+        "$value": "{cor.verde.700}",
+        "$description": "A neutra: em repouso."
+      },
+      "agente": {
+        "$value": "{cor.azul.500}",
+        "$description": "A atenta: agente trabalhando."
+      }
+    },
+    "maquina": {
+      "$value": "{cor.cinza.700}",
+      "$description": "O notebook da cena da bancada."
+    },
+    "selo": {
+      "$value": "{cor.baio.50}",
+      "$description": "O Gabarito na tampa do notebook."
+    }
+  }
+}

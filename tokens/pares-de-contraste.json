@@ -1,0 +1,207 @@
+{
+  "$description": "Pares de cores semânticas que o teste confere nos dois temas. \"minimo\" é a razão de contraste mínima: 4,5 (padrão, WCAG 2.2 AA para texto normal) ou 3 (elementos de interface e objetos gráficos, como o contorno de foco e o símbolo da marca). Todo token semântico com \"texto\" no nome precisa estar aqui.",
+  "pares": [
+    {
+      "texto": "texto.principal",
+      "fundo": "fundo.base"
+    },
+    {
+      "texto": "texto.principal",
+      "fundo": "fundo.elevado"
+    },
+    {
+      "texto": "texto.principal",
+      "fundo": "fundo.sutil"
+    },
+    {
+      "texto": "texto.secundario",
+      "fundo": "fundo.base"
+    },
+    {
+      "texto": "texto.secundario",
+      "fundo": "fundo.elevado"
+    },
+    {
+      "texto": "texto.secundario",
+      "fundo": "fundo.sutil"
+    },
+    {
+      "texto": "texto.link",
+      "fundo": "fundo.base"
+    },
+    {
+      "texto": "texto.link",
+      "fundo": "fundo.elevado"
+    },
+    {
+      "texto": "acao.primaria.texto",
+      "fundo": "acao.primaria.fundo"
+    },
+    {
+      "texto": "acao.primaria.texto",
+      "fundo": "acao.primaria.fundo-hover"
+    },
+    {
+      "texto": "acao.destaque.texto",
+      "fundo": "acao.destaque.fundo"
+    },
+    {
+      "texto": "acao.destaque.texto",
+      "fundo": "acao.destaque.fundo-hover"
+    },
+    {
+      "texto": "estado.sucesso.texto",
+      "fundo": "estado.sucesso.fundo"
+    },
+    {
+      "texto": "estado.erro.texto",
+      "fundo": "estado.erro.fundo"
+    },
+    {
+      "texto": "estado.aviso.texto",
+      "fundo": "estado.aviso.fundo"
+    },
+    {
+      "texto": "estado.info.texto",
+      "fundo": "estado.info.fundo"
+    },
+    {
+      "texto": "borda.foco",
+      "fundo": "fundo.base",
+      "minimo": 3
+    },
+    {
+      "texto": "borda.foco",
+      "fundo": "fundo.elevado",
+      "minimo": 3
+    },
+    {
+      "texto": "texto.principal",
+      "fundo": "interacao.hover"
+    },
+    {
+      "texto": "texto.principal",
+      "fundo": "interacao.pressionado"
+    },
+    {
+      "texto": "acao.destrutiva.texto",
+      "fundo": "acao.destrutiva.fundo"
+    },
+    {
+      "texto": "acao.destrutiva.texto",
+      "fundo": "acao.destrutiva.fundo-hover"
+    },
+    {
+      "texto": "agente.texto",
+      "fundo": "agente.fundo"
+    },
+    {
+      "texto": "simbolo.cor",
+      "fundo": "fundo.base",
+      "minimo": 3
+    },
+    {
+      "texto": "simbolo.cor",
+      "fundo": "fundo.elevado",
+      "minimo": 3
+    },
+    {
+      "texto": "simbolo.cor",
+      "fundo": "fundo.sutil",
+      "minimo": 3
+    },
+    {
+      "texto": "simbolo.agente",
+      "fundo": "fundo.base",
+      "minimo": 3
+    },
+    {
+      "texto": "simbolo.agente",
+      "fundo": "fundo.elevado",
+      "minimo": 3
+    },
+    {
+      "texto": "simbolo.agente",
+      "fundo": "fundo.sutil",
+      "minimo": 3
+    },
+    {
+      "texto": "simbolo.trava",
+      "fundo": "fundo.base",
+      "minimo": 3
+    },
+    {
+      "texto": "simbolo.trava",
+      "fundo": "fundo.elevado",
+      "minimo": 3
+    },
+    {
+      "texto": "simbolo.trava",
+      "fundo": "fundo.sutil",
+      "minimo": 3
+    },
+    {
+      "texto": "texto.principal",
+      "fundo": "agente.fundo"
+    },
+    {
+      "texto": "texto.link",
+      "fundo": "agente.fundo"
+    },
+    {
+      "texto": "mascote.pelo",
+      "fundo": "fundo.base",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.pelo",
+      "fundo": "fundo.elevado",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.pelo",
+      "fundo": "fundo.sutil",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.nariz.repouso",
+      "fundo": "mascote.focinho",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.nariz.agente",
+      "fundo": "mascote.focinho",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.tinta",
+      "fundo": "mascote.focinho",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.tinta",
+      "fundo": "mascote.pelo",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.maquina",
+      "fundo": "fundo.base",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.maquina",
+      "fundo": "fundo.elevado",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.maquina",
+      "fundo": "fundo.sutil",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.selo",
+      "fundo": "mascote.maquina",
+      "minimo": 3
+    }
+  ]
+}

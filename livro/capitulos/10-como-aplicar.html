@@ -1,0 +1,11 @@
+<section class="capitulo" id="como-aplicar">
+  <h2>Como aplicar</h2>
+  <p>A aplicação não copia cor nem arquivo à mão: ela instala uma versão da identidade, fixada por tag, e confere que nada foi editado.</p>
+  <ol>
+    <li>Instalar, na pasta da aplicação: <code>node ../identidade/ferramentas/instalar.mjs . --versao &lt;tag&gt;</code>. Isso copia o <code>dist/</code> da tag para <code>identidade/</code> e grava <code>identidade.trava.json</code>.</li>
+    <li>Usar: <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;identidade/fontes.css&quot;&gt;</code> e, depois, <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;identidade/identidade.css&quot;&gt;</code>, com as variáveis dos tokens semânticos.</li>
+    <li>Conferir, na CI da aplicação: o mesmo comando com <code>--conferir</code> falha se um arquivo mudou à mão ou se a versão não é a travada.</li>
+    <li>Procurar cor escrita à mão no código da aplicação: <code>node ../identidade/ferramentas/conferir-cores.mjs .</code>.</li>
+  </ol>
+  <p>Com o harness, os mesmos passos são <code>tools/ah identidade instalar</code>, <code>tools/ah identidade conferir</code> e <code>tools/ah identidade cores</code>.</p>
+</section>

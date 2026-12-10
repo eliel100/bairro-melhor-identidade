@@ -1,0 +1,75 @@
+name: ci
+
+# Testes e geração em todo push e PR; em tag vX.Y.Z, release com o zip do dist/ e do livro.
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+
+# Mínimo por padrão: só o job da release escreve (cria a release e anexa os arquivos).
+permissions:
+  contents: read
+
+# bash também no Windows: lá o padrão (pwsh) só confere o código de saída do último comando
+# de um bloco, e `npm run gerar` falhando passaria despercebido antes do `git diff`.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  teste:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm test
+      - name: dist/ em dia com tokens/
+        run: |
+          npm run gerar
+          git diff --exit-code -- dist/
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: teste
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # todas as tags: a ferramenta compara com a tag anterior
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: a tag sobe o que a mudança pede (docs/versoes.md)
+        run: node ferramentas/mudanca.mjs --tag "$GITHUB_REF_NAME"
+      # --estrito: aqui, PNG desatualizado (SVG mudou e o PNG não foi refeito) também recusa. No npm test e no
+      # --conferir comum ele só avisa, porque refazer o PNG pede ferramenta de sistema.
+      - name: dist/ da tag em dia com os tokens da tag
+        run: node geradores/gerar.mjs --conferir --estrito
+      # O livro não é versionado (com as fontes em base64, encheria a varredura e o histórico): é gerado aqui.
+      - name: livro da identidade
+        run: |
+          npm run livro --if-present
+          # Com o script livro no package.json, o livro tem de ter saído: o zip não vai sem ele.
+          if node -e "process.exit(require('./package.json').scripts?.livro ? 0 : 1)"; then
+            test -f livro/dist/livro.html || { echo "o npm run livro não gerou livro/dist/livro.html"; exit 1; }
+          fi
+      # Um zip só, com o dist/ inteiro (subpastas incluídas: o gh não anexa pasta) e o livro, se houver.
+      - name: release com o zip do dist/ e do livro
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pacote="$(mktemp -d)"
+          cp -R dist/. "$pacote/"
+          if [ -f livro/dist/livro.html ]; then cp livro/dist/livro.html "$pacote/livro.html"; fi
+          (cd "$pacote" && zip -q -r "$GITHUB_WORKSPACE/identidade-$GITHUB_REF_NAME.zip" .)
+          gh release create "$GITHUB_REF_NAME" "identidade-$GITHUB_REF_NAME.zip" \
+            --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

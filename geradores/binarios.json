@@ -1,0 +1,65 @@
+{
+  "$description": "Arquivos de dist/ feitos por ferramenta de sistema (PNG, ICO, WOFF2, licenças), que geradores/gerar.mjs não gera. O --conferir e o teste conferem que existem; para os PNG e o ICO, o tamanho (as camadas 16, 32 e 48, no ICO) e se foram refeitos depois da última mudança do desenho do SVG de origem, sem o <title> (dist/marca/png.json; decisão 22). Cada entrada: { \"ferramenta\": comando que refaz o arquivo, \"png\": { \"origem\": SVG em dist/, \"largura\", \"altura\" } }, ou, para o que não é PNG, { \"ferramenta\", \"origem\": SVG em dist/ }. Fica fora de dist/ para não ir à aplicação.",
+  "arquivos": {
+    "marca/icone-180.png": {
+      "ferramenta": "ferramentas/rasterizar.mjs",
+      "png": {
+        "origem": "marca/icone-maskable.svg",
+        "largura": 180,
+        "altura": 180
+      }
+    },
+    "marca/icone-192.png": {
+      "ferramenta": "ferramentas/rasterizar.mjs",
+      "png": {
+        "origem": "marca/icone.svg",
+        "largura": 192,
+        "altura": 192
+      }
+    },
+    "marca/icone-512.png": {
+      "ferramenta": "ferramentas/rasterizar.mjs",
+      "png": {
+        "origem": "marca/icone.svg",
+        "largura": 512,
+        "altura": 512
+      }
+    },
+    "marca/icone-maskable-512.png": {
+      "ferramenta": "ferramentas/rasterizar.mjs",
+      "png": {
+        "origem": "marca/icone-maskable.svg",
+        "largura": 512,
+        "altura": 512
+      }
+    },
+    "marca/favicon.ico": {
+      "ferramenta": "ferramentas/rasterizar.mjs",
+      "origem": "marca/favicon.svg"
+    },
+    "marca/png.json": {
+      "ferramenta": "ferramentas/rasterizar.mjs"
+    },
+    "fontes/LEIA-ME.md": {
+      "ferramenta": "ferramentas/vendorizar-fontes.mjs"
+    },
+    "fontes/OFL-open-sans.txt": {
+      "ferramenta": "ferramentas/vendorizar-fontes.mjs"
+    },
+    "fontes/OFL-source-code-pro.txt": {
+      "ferramenta": "ferramentas/vendorizar-fontes.mjs"
+    },
+    "fontes/open-sans-400.woff2": {
+      "ferramenta": "ferramentas/vendorizar-fontes.mjs"
+    },
+    "fontes/open-sans-600.woff2": {
+      "ferramenta": "ferramentas/vendorizar-fontes.mjs"
+    },
+    "fontes/open-sans-700.woff2": {
+      "ferramenta": "ferramentas/vendorizar-fontes.mjs"
+    },
+    "fontes/source-code-pro.woff2": {
+      "ferramenta": "ferramentas/vendorizar-fontes.mjs"
+    }
+  }
+}

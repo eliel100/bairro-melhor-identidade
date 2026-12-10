@@ -1,0 +1,109 @@
+/* Estilo do livro da identidade. Cor, fonte, espaço e raio só por var(--…) dos tokens: o livro é repintado
+   pela identidade que ele descreve. Nenhuma cor escrita aqui (o teste confere). */
+
+html { background: var(--fundo-base); color: var(--texto-principal); }
+body {
+  margin: 0;
+  font-family: var(--fonte-familia-base);
+  font-size: var(--fonte-tamanho-300);
+  line-height: var(--fonte-altura-linha-normal);
+}
+main { max-width: 60rem; margin: 0 auto; padding: var(--espaco-8) var(--espaco-6); }
+code { font-family: var(--fonte-familia-mono); font-size: 0.92em; }
+h1, h2, h3 { line-height: var(--fonte-altura-linha-justa); font-weight: var(--fonte-peso-bold); }
+h2 { font-size: var(--fonte-tamanho-600); margin: 0 0 var(--espaco-4); }
+h3 { font-size: var(--fonte-tamanho-400); margin: var(--espaco-8) 0 var(--espaco-3); }
+a { color: var(--texto-link); }
+
+#trocar-tema {
+  position: fixed; top: var(--espaco-4); right: var(--espaco-4); z-index: 1;
+  font: inherit; font-weight: var(--fonte-peso-semibold);
+  min-height: 2.75rem; padding: 0 var(--espaco-4);
+  border: 1px solid var(--borda-padrao); border-radius: var(--raio-medio);
+  background: var(--fundo-elevado); color: var(--texto-principal); cursor: pointer;
+}
+#trocar-tema:focus-visible { outline: 2px solid var(--borda-foco); outline-offset: 2px; }
+
+section.capitulo { padding: var(--espaco-12) 0; border-top: 1px solid var(--borda-padrao); }
+.capa { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; gap: var(--espaco-4); }
+.capa h1 { font-size: var(--fonte-tamanho-700); margin: 0; }
+.capa-nome { font-size: var(--fonte-tamanho-500); margin: 0; color: var(--texto-secundario); }
+.capa-marca img { height: 4rem; }
+.sumario ol { columns: 2; padding-left: var(--espaco-6); }
+
+figure { margin: 0; }
+figcaption { font-size: var(--fonte-tamanho-200); color: var(--texto-secundario); margin-top: var(--espaco-2); }
+.ausente {
+  padding: var(--espaco-4); border: 1px dashed var(--estado-aviso-borda); border-radius: var(--raio-medio);
+  background: var(--estado-aviso-fundo); color: var(--estado-aviso-texto); margin: var(--espaco-3) 0;
+}
+
+/* Cor */
+.familia { margin-bottom: var(--espaco-4); }
+.familia figcaption { font-weight: var(--fonte-peso-semibold); color: var(--texto-principal); margin: 0 0 var(--espaco-2); }
+.faixa { display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: var(--espaco-1); list-style: none; padding: 0; margin: 0; }
+.faixa li { padding: var(--espaco-3); border-radius: var(--raio-pequeno); box-shadow: inset 0 0 0 1px var(--borda-padrao); display: flex; flex-direction: column; gap: var(--espaco-1); font-size: var(--fonte-tamanho-200); }
+.tinta-preto { color: var(--cor-preto); }
+.tinta-branco { color: var(--cor-branco); }
+table { border-collapse: collapse; width: 100%; font-size: var(--fonte-tamanho-200); margin: var(--espaco-3) 0; }
+th, td { text-align: left; padding: var(--espaco-2) var(--espaco-3); border-bottom: 1px solid var(--borda-padrao); vertical-align: middle; }
+thead th { background: var(--fundo-sutil); font-weight: var(--fonte-peso-semibold); }
+.amostra { display: inline-block; width: 1.25rem; height: 1.25rem; border-radius: var(--raio-pequeno); border: 1px solid var(--borda-padrao); vertical-align: middle; margin-right: var(--espaco-2); }
+.contraste .passa { color: var(--estado-sucesso-texto); }
+.contraste .falha { color: var(--estado-erro-texto); font-weight: var(--fonte-peso-bold); }
+
+/* Tipografia e medidas */
+.familias p, .pesos p, .tamanhos p { margin: var(--espaco-2) 0; }
+.familias code, .pesos code, .tamanhos code { display: block; font-size: var(--fonte-tamanho-100); color: var(--texto-secundario); }
+.escala, .raios, .sombras { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--espaco-4); }
+.escala li { display: flex; align-items: center; gap: var(--espaco-3); width: 100%; }
+.escala .barra { display: inline-block; height: 1rem; background: var(--texto-secundario); border-radius: var(--raio-pequeno); } /* neutro: a cor de ação não pinta gráfico */
+.caixa { display: block; width: 5rem; height: 3.5rem; background: var(--fundo-elevado); border: 1px solid var(--borda-padrao); margin-bottom: var(--espaco-2); }
+
+/* Símbolo, logotipo, ícones */
+.construcao { width: 16rem; }
+.construcao .quadro { position: relative; width: 16rem; height: 16rem; }
+.construcao .quadro img { width: 16rem; height: 16rem; display: block; }
+.construcao .grade { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--texto-secundario); }
+.estados, .logotipos, .icones, .reducao { display: flex; flex-wrap: wrap; gap: var(--espaco-8); align-items: flex-end; }
+.estados img { width: 6rem; height: 6rem; }
+.logotipos img, .icones img { height: 4rem; display: block; }
+.logotipos svg, .icones svg { height: 4rem; width: auto; display: block; }
+.logotipos .largo img, .logotipos .largo svg { height: 3rem; }
+.icones svg { width: 4rem; }
+.icones img[width] { height: auto; }
+/* Em uma cor e inline: segue a cor do texto em volta (currentColor). */
+.logotipos svg, .icones svg { color: var(--texto-principal); }
+.mono-demo svg { width: 1.5em; height: 1.5em; vertical-align: -0.3em; }
+.mono-texto { color: var(--texto-principal); }
+.mono-link { color: var(--texto-link); margin-left: var(--espaco-6); }
+
+/* Participação de agente */
+.exemplo-agente { background: var(--agente-fundo); border: 1px solid var(--agente-borda); border-radius: var(--raio-medio); padding: var(--espaco-4); max-width: 36rem; }
+.rotulo-agente { display: flex; align-items: center; gap: var(--espaco-2); color: var(--agente-texto); font-weight: var(--fonte-peso-semibold); margin: 0 0 var(--espaco-2); }
+.rotulo-agente img { width: 1.25rem; height: 1.25rem; }
+.espera-agente { display: flex; align-items: center; gap: var(--espaco-3); margin-top: var(--espaco-4); color: var(--texto-secundario); }
+.espera-agente svg { width: 2rem; height: 2rem; display: block; }
+/* Só o losango pulsa (a peça central, que a marca gera com class="ah-peca"); os cantos (ah-moldura) ficam parados. */
+.pulsa-losango .ah-peca { animation: pulsa var(--duracao-espera-agente) linear infinite; }
+@keyframes pulsa { 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .pulsa-losango .ah-peca { animation: none; } }
+
+/* Cliente */
+.selos { display: flex; gap: var(--espaco-4); margin-top: var(--espaco-4); }
+.selo { padding: var(--espaco-3) var(--espaco-4); border-radius: var(--raio-medio); border: 1px solid var(--borda-padrao); }
+.selo img { height: 2.5rem; display: block; }
+
+/* Impressão e PDF: A4, a capa sem margem, o fundo do tema impresso (a folha é a página do tema, não o branco do
+   papel), cada capítulo começando numa página. */
+@page { size: A4; margin: 16mm 14mm; }
+@page capa { margin: 0; }
+@media print {
+  html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #trocar-tema { display: none; }
+  main { max-width: none; padding: 0; }
+  .capa { page: capa; min-height: 296mm; padding: 0 14mm; break-after: page; }
+  section.capitulo { break-before: page; border-top: 0; padding-top: 0; }
+  figure, table, .exemplo-agente, .estados, .icones { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}

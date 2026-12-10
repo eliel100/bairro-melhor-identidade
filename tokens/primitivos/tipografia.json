@@ -1,0 +1,39 @@
+{
+  "fonte": {
+    "familia": {
+      "$type": "fontFamily",
+      "base": {
+        "$value": ["Open Sans", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
+        "$description": "Open Sans é a família do manual (Manual de aplicação da marca IFSul, v. 01, p. 26); é livre (SIL Open Font License 1.1). O restante da lista é escolha do modelo: a pilha do sistema, para quando a Open Sans não estiver carregada."
+      },
+      "mono": {
+        "$value": ["Source Code Pro", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", "monospace"],
+        "$description": "Escolha do modelo: o manual não define fonte monoespaçada. Source Code Pro (SIL Open Font License 1.1), embutida em dist/fontes/ (docs/fontes.md); o restante da lista é a pilha do sistema, para quando ela não estiver carregada."
+      }
+    },
+    "peso": {
+      "$type": "fontWeight",
+      "$description": "Pesos da Open Sans usados na marca (regular e bold) e o semibold da família (manual, p. 26).",
+      "regular": { "$value": 400 },
+      "semibold": { "$value": 600 },
+      "bold": { "$value": 700 }
+    },
+    "tamanho": {
+      "$type": "dimension",
+      "$description": "Escolha do modelo: escala a partir de 1rem (16px), arredondada; o manual não define escala de texto.",
+      "100": { "$value": { "value": 0.75, "unit": "rem" } },
+      "200": { "$value": { "value": 0.875, "unit": "rem" } },
+      "300": { "$value": { "value": 1, "unit": "rem" } },
+      "400": { "$value": { "value": 1.25, "unit": "rem" } },
+      "500": { "$value": { "value": 1.5, "unit": "rem" } },
+      "600": { "$value": { "value": 2, "unit": "rem" } },
+      "700": { "$value": { "value": 2.5, "unit": "rem" } }
+    },
+    "altura-linha": {
+      "$type": "number",
+      "$description": "Escolha do modelo.",
+      "justa": { "$value": 1.2 },
+      "normal": { "$value": 1.5 }
+    }
+  }
+}

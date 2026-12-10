@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Loja da Ana">
+  <!-- O mesmo logotipo inventado, em branco, para uso sobre fundo escuro. -->
+  <path d="M14 18h20l2 22H12z" fill="#ffffff"/>
+  <path d="M18 18v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>

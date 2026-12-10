@@ -1,0 +1,22 @@
+{
+  "marca/icone-180.png": {
+    "origem": "marca/icone-maskable.svg",
+    "sha256": "1043e3a578007958a3e1cc0c06fd0642cea2f3630fdbe259339002255592d175"
+  },
+  "marca/icone-192.png": {
+    "origem": "marca/icone.svg",
+    "sha256": "1b4040fb1fccfc0304e056f6569e351e2d4ccdc2b1275dd255b8641733a4216e"
+  },
+  "marca/icone-512.png": {
+    "origem": "marca/icone.svg",
+    "sha256": "1b4040fb1fccfc0304e056f6569e351e2d4ccdc2b1275dd255b8641733a4216e"
+  },
+  "marca/icone-maskable-512.png": {
+    "origem": "marca/icone-maskable.svg",
+    "sha256": "1043e3a578007958a3e1cc0c06fd0642cea2f3630fdbe259339002255592d175"
+  },
+  "marca/favicon.ico": {
+    "origem": "marca/favicon.svg",
+    "sha256": "9769c047d2666497b5eb354b82b8c222e0144bd3417c7c33f86260ff991e43ce"
+  }
+}
