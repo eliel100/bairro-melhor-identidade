@@ -1,5 +1,5 @@
 // Gerado por geradores/gerar.mjs a partir de tokens/. Não edite à mão: troque os tokens e rode npm run gerar.
-export const nome = "Baia Harness";
+export const nome = "Bairro Melhor";
 export const primitivos = {
   "cor.verde.50": "#eef7f0",
   "cor.verde.100": "#deefe1",
@@ -114,11 +114,11 @@ export const temas = {
     "fundo.sutil": "#eef0ef",
     "texto.principal": "#1a1d1b",
     "texto.secundario": "#555c58",
-    "texto.link": "#1f682b",
+    "texto.link": "#144975",
     "borda.padrao": "#c3c9c6",
     "borda.foco": "#1f6fb2",
-    "acao.primaria.fundo": "#1f682b",
-    "acao.primaria.fundo-hover": "#174c1f",
+    "acao.primaria.fundo": "#144975",
+    "acao.primaria.fundo-hover": "#0f3555",
     "acao.primaria.texto": "#ffffff",
     "acao.destaque.fundo": "#cd191e",
     "acao.destaque.fundo-hover": "#a81519",
@@ -162,11 +162,11 @@ export const temas = {
     "fundo.sutil": "#2a2f2c",
     "texto.principal": "#f7f8f7",
     "texto.secundario": "#c3c9c6",
-    "texto.link": "#8fcb98",
+    "texto.link": "#86b1d5",
     "borda.padrao": "#3f4542",
     "borda.foco": "#86b1d5",
-    "acao.primaria.fundo": "#5db36b",
-    "acao.primaria.fundo-hover": "#8fcb98",
+    "acao.primaria.fundo": "#508fc3",
+    "acao.primaria.fundo-hover": "#86b1d5",
     "acao.primaria.texto": "#111312",
     "acao.destaque.fundo": "#e48386",
     "acao.destaque.fundo-hover": "#eeb1b3",

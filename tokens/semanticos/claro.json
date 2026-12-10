@@ -21,7 +21,7 @@
       "$value": "{cor.cinza.600}"
     },
     "link": {
-      "$value": "{cor.verde.700}"
+      "$value": "{cor.azul.700}"
     }
   },
   "borda": {
@@ -39,10 +39,10 @@
     "primaria": {
       "$description": "Ação principal: botão de confirmar, salvar, avançar.",
       "fundo": {
-        "$value": "{cor.verde.700}"
+        "$value": "{cor.azul.700}"
       },
       "fundo-hover": {
-        "$value": "{cor.verde.800}"
+        "$value": "{cor.azul.800}"
       },
       "texto": {
         "$value": "{cor.branco}"

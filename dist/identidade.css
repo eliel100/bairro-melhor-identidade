@@ -1,4 +1,4 @@
-/* Baia Harness: variáveis de design. Gerado por geradores/gerar.mjs a partir de tokens/. Não edite à mão: troque os tokens e rode npm run gerar. */
+/* Bairro Melhor: variáveis de design. Gerado por geradores/gerar.mjs a partir de tokens/. Não edite à mão: troque os tokens e rode npm run gerar. */
 
 :root {
   color-scheme: light dark;
@@ -113,11 +113,11 @@
   --fundo-sutil: var(--cor-cinza-100);
   --texto-principal: var(--cor-cinza-900);
   --texto-secundario: var(--cor-cinza-600);
-  --texto-link: var(--cor-verde-700);
+  --texto-link: var(--cor-azul-700);
   --borda-padrao: var(--cor-cinza-300);
   --borda-foco: var(--cor-azul-500);
-  --acao-primaria-fundo: var(--cor-verde-700);
-  --acao-primaria-fundo-hover: var(--cor-verde-800);
+  --acao-primaria-fundo: var(--cor-azul-700);
+  --acao-primaria-fundo-hover: var(--cor-azul-800);
   --acao-primaria-texto: var(--cor-branco);
   --acao-destaque-fundo: var(--cor-vermelho-500);
   --acao-destaque-fundo-hover: var(--cor-vermelho-600);
@@ -164,11 +164,11 @@
     --fundo-sutil: var(--cor-cinza-800);
     --texto-principal: var(--cor-cinza-50);
     --texto-secundario: var(--cor-cinza-300);
-    --texto-link: var(--cor-verde-300);
+    --texto-link: var(--cor-azul-300);
     --borda-padrao: var(--cor-cinza-700);
     --borda-foco: var(--cor-azul-300);
-    --acao-primaria-fundo: var(--cor-verde-400);
-    --acao-primaria-fundo-hover: var(--cor-verde-300);
+    --acao-primaria-fundo: var(--cor-azul-400);
+    --acao-primaria-fundo-hover: var(--cor-azul-300);
     --acao-primaria-texto: var(--cor-cinza-950);
     --acao-destaque-fundo: var(--cor-vermelho-300);
     --acao-destaque-fundo-hover: var(--cor-vermelho-200);
@@ -215,11 +215,11 @@
   --fundo-sutil: var(--cor-cinza-800);
   --texto-principal: var(--cor-cinza-50);
   --texto-secundario: var(--cor-cinza-300);
-  --texto-link: var(--cor-verde-300);
+  --texto-link: var(--cor-azul-300);
   --borda-padrao: var(--cor-cinza-700);
   --borda-foco: var(--cor-azul-300);
-  --acao-primaria-fundo: var(--cor-verde-400);
-  --acao-primaria-fundo-hover: var(--cor-verde-300);
+  --acao-primaria-fundo: var(--cor-azul-400);
+  --acao-primaria-fundo-hover: var(--cor-azul-300);
   --acao-primaria-texto: var(--cor-cinza-950);
   --acao-destaque-fundo: var(--cor-vermelho-300);
   --acao-destaque-fundo-hover: var(--cor-vermelho-200);
